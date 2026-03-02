@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Honey Salt Bali - Restaurant</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        /* CSS Variables */
+        :root {
+            --primary-brown: #4B3621;
+            --secondary-brown: #8D6E63;
+            --accent-cream: #F5F5DC;
+            --white: #FFFFFF;
+            --text-dark: #2C1810;
+            --bg-light: #FAFAFA;
+        }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            color: var(--primary-brown);
+        }
+
+        a { text-decoration: none; color: inherit; }
+
+        /* Navigation */
+        nav {
+            background-color: var(--white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0.8rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* Styling for the Logo Image */
+        .logo-img {
+            height: 60px; /* Adjust height as needed */
+            width: auto;
+        }
+
+        .nav-links a {
+            margin-left: 2rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            color: var(--secondary-brown);
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-brown);
+            border-bottom: 2px solid var(--primary-brown);
+        }
+
+        /* Hero Section */
+        .hero {
+            background-image: linear-gradient(rgba(75, 54, 33, 0.75), rgba(75, 54, 33, 0.85)), url('https://source.unsplash.com/1600x900/?breakfast,cafe');
+            background-size: cover;
+            background-position: center;
+            height: 85vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--white);
+        }
+
+        .hero-content h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            color: var(--white);
+            letter-spacing: 3px;
+        }
+
+        .hero-content p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            font-weight: 300;
+            color: var(--accent-cream);
+        }
+
+        .btn-menu {
+            background-color: var(--white);
+            color: var(--primary-brown);
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            font-weight: 700;
+            text-transform: uppercase;
+            transition: transform 0.3s, background-color 0.3s;
+            display: inline-block;
+        }
+
+        .btn-menu:hover {
+            background-color: var(--accent-cream);
+            transform: scale(1.05);
+        }
+
+        /* Menu Section */
+        .menu-section {
+            max-width: 1200px;
+            margin: 4rem auto;
+            padding: 0 2rem;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background-color: var(--secondary-brown);
+            margin: 1rem auto 0;
+        }
+
+        /* Menu Grid */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .menu-category {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            border-top: 4px solid var(--primary-brown);
+        }
+
+        .category-header {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary-brown);
+            border-bottom: 1px solid #eee;
+            padding-bottom: 0.5rem;
+        }
+
+        .menu-item {
+            margin-bottom: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+        }
+
+        .item-info h4 { font-size: 1.1rem; margin: 0; color: var(--text-dark); }
+        .item-info p { font-size: 0.85rem; color: #777; margin: 5px 0 0; font-style: italic; }
+        .item-price { font-weight: 700; color: var(--secondary-brown); white-space: nowrap; padding-left: 10px; }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary-brown);
+            color: var(--accent-cream);
+            padding: 4rem 0 2rem;
+            text-align: center;
+            margin-top: 4rem;
+        }
+
+        footer h3 { color: var(--white); margin-top: 1rem; font-size: 2rem; }
+        footer p { margin-bottom: 0.5rem; font-size: 1rem; }
+        
+        /* Styling specific for footer contact link */
+        .footer-contact {
+            display: inline-block;
+            margin-top: 0.5rem;
+            padding: 0.5rem 1.5rem;
+            border: 1px solid var(--accent-cream);
+            border-radius: 25px;
+            transition: all 0.3s ease;
+        }
+        .footer-contact:hover {
+            background-color: var(--white);
+            color: var(--primary-brown);
+        }
+
+        .copyright {
+            margin-top: 3rem;
+            font-size: 0.85rem;
+            opacity: 0.8;
+            border-top: 1px solid rgba(255,255,255,0.2);
+            padding-top: 1.5rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-content h1 { font-size: 2.5rem; }
+            .nav-links { display: none; }
+            .menu-grid { grid-template-columns: 1fr; }
+            .logo-img { height: 50px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <!-- Logo Updated Here -->
+            <a href="#">
+                <img src="https://z-cdn-media.chatglm.cn/files/44d51c10-6d27-45e5-8cc9-655bfa2126c0.png?auth_key=1872435691-1e2e4f2536fc409e94abb656858c692e-0-b139044efe3fa67f48d10f91cd16829b" alt="Honey Salt Logo" class="logo-img">
+            </a>
+            <div class="nav-links">
+                <a href="#breakfast">Breakfast</a>
+                <a href="#pizza">Pizza</a>
+                <a href="#pasta">Pasta</a>
+                <a href="#drinks">Drinks</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="hero-content">
+            <h1>Honey Salt</h1>
+            <p>Where Bali Meets Flavor</p>
+            <a href="#breakfast" class="btn-menu">View Menu</a>
+        </div>
+    </header>
+
+    <!-- BREAKFAST SECTION -->
+    <section id="breakfast" class="menu-section">
+        <h2 class="section-title">Breakfast</h2>
+        <div class="menu-grid">
+            
+            <div class="menu-category">
+                <h3 class="category-header">Morning Favorites</h3>
+                <div class="menu-item">
+                    <div class="item-info"><h4>Avocado On Toast</h4><p>Avocado, boiled egg, tomato cherry salsa, mix nut, mix fruit</p></div>
+                    <span class="item-price">IDR 85K</span>
+                </div>
+                <div class="menu-item">
+                    <div class="item-info"><h4>3 Omelettes On Toast</h4><p>3 Eggs, Cream, Spinach, Bacon, Fetta, Mix Lettuce</p></div>
+                    <span class="item-price">IDR 90K</span>
+                </div>
+                <div class="menu-item">
+                    <div class="item-info"><h4>Big Breakfast Platter</h4><p>2 Eggs, Mushroom, Bacon, Potato, Spinach, Chicken</p></div>
+                    <span class="item-price">IDR 110K</span>
+                </div>
+                <div class="menu-item">
+                    <div class="item-info"><h4>Soft Boiled Egg Platter</h4><p>2 Eggs, Smoked Ham, Chedar, Cherry Tomato, roket</p></div>
+                    <span class="item-price">IDR 85K</span>
+                </div>
+                <div class="menu-item">
+                    <div class="item-info"><h4>Savory Breakfast Bowl</h4><p>Kale, Spinach, Avocado, Quinoa, Egg, Carrot Purre</p></div>
+                    <span class="item-price">IDR 95K</span>
+                </div>
+            </div>
+
+            <div class="menu-category">
+                <h3 class="category-header">Burgers & Sweet</h3>
+                <div class="menu-item">
+                    <div class="item-info"><h4>Chicken Burger</h4><p>Chicken, Tomato, Letuce, Hot Sauce, Chedar, Onion</p></div>
+                    <span class="item-price">IDR 95K</span>
+                </div>
+                <div class="menu-item">
+                    <div class="item-info"><h4>Beef Burger</h4><p>Mince Beef, Tomato, Chedar, BBQ, Chipotlle, Letuce, Jalapenos</p></div>
+                    <span class="item-price">IDR 100K</span>
+                </div>
+                <div class="menu-item">
+                    <div class="item-info"><h4>Butter Milk Pancake</h4><p>3 Pancakes, Strawberry Compound, Granola, Banana, Honey, Mint</p></div>
+                    <span class="item-price">IDR 80K</span>
+                </div>
+                <div class="menu-item">
+                    <div class="item-info"><h4>French Toast</h4><p>3 Toast, Egg, Brown Sugar, Banana Curd, Honey</p></div>
+                    <span class="item-price">IDR 85K</span>
+                </div>
+                <div class="menu-item">
+                    <div class="item-info"><h4>Muffin Burger</h4><p>Hash Brown, Egg, Avocado, Roket</p></div>
+                    <span class="item-price">IDR 85K</span>
+                </div>
+                <div class="menu-item">
+                    <div class="item-info"><h4>Muffin Reallish</h4><p>Hash Brown, Bacon, Egg, Chedar, Chipotlle</p></div>
+                    <span class="item-price">IDR 80K</span>
+                </div>
+            </div>
+
+            <div class="menu-category">
+                <h3 class="category-header">Kids Menu</h3>
+                <div class="menu-item">
+                    <div class="item-info"><h4>Soft Boil Egg</h4><p>2 Eggs, Chedar, Mix Fruit</p></div>
+                    <span class="item-price">IDR 50K</span>
+                </div>
+                <div class="menu-item">
+                    <div class="item-info"><h4>Avocado On Toast</h4><p>Avocado, Egg, Mix Fruit</p></div>
+                    <span class="item-price">IDR 45K</span>
+                </div>
+                <div class="menu-item">
+                    <div class="item-info"><h4>Pancake</h4><p>2 Pancakes, Granola, Honey, Mix Fruit</p></div>
+                    <span class="item-price">IDR 45K</span>
+                </div>
+                <div class="menu-item">
+                    <div class="item-info"><h4>Small Margarita</h4><p>Mozarella, Tomato Sauce, Basil</p></div>
+                    <span class="item-price">IDR 45K</span>
+                </div>
+                <div class="menu-item">
+                    <div class="item-info"><h4>Marinara Macaronie</h4><p>Tomato Sauce, Parmessan</p></div>
+                    <span class="item-price">IDR 50K</span>
+                </div>
+                <div class="menu-item">
+                    <div class="item-info"><h4>Chicken Macaronie Cheese</h4><p>Chicken, White Sauce, Parmessan</p></div>
+                    <span class="item-price">IDR 45K</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PIZZA SECTION -->
+    <section id="pizza" class="menu-section" style="background-color: #fff; padding: 4rem 2rem; max-width: 100%;">
+        <div style="max-width: 1200px; margin: 0 auto;">
+            <h2 class="section-title">Pizza</h2>
+            <div class="menu-grid">
+                <div class="menu-category">
+                    <h3 class="category-header">Red Base</h3>
+                    <div class="menu-item"><div class="item-info"><h4>Margarita Pizza</h4><p>Tomato Sauce, Mozarella, Basil</p></div><span class="item-price">IDR 80K</span></div>
+                    <div class="menu-item"><div class="item-info"><h4>Ham Artichoke Mushroom</h4><p>Tomato Sauce, Mozarella, Mushroom</p></div><span class="item-price">IDR 85K</span></div>
+                    <div class="menu-item"><div class="item-info"><h4>Hawaiian Pizza</h4><p>Tomato Sauce, Mozarella, Pineapple, Ham</p></div><span class="item-price">IDR 85K</span></div>
+                    <div class="menu-item"><div class="item-info"><h4>Salami Pizza</h4><p>Tomato Sauce, Mozarella, Salami</p></div><span class="item-price">IDR 85K</span></div>
+                    <div class="menu-item"><div class="item-info"><h4>Bolognese Pizza</h4><p>Tomato Sauce, Mozarella, Bolognese, Parmesan</p></div><span class="item-price">IDR 85K</span></div>
+                </div>
+
+                <div class="menu-category">
+                    <h3 class="category-header">White Base</h3>
+                    <div class="menu-item"><div class="item-info"><h4>4 Cheese Lovers Pizza</h4><p>Mozarella, Parmesan, Ricotta, Blue Cheese</p></div><span class="item-price">IDR 95K</span></div>
+                    <div class="menu-item"><div class="item-info"><h4>Funghi Mushroom Pizza</h4><p>Mozarella, Buttom Mushroom, Oyster Mushroom, Garlic</p></div><span class="item-price">IDR 85K</span></div>
+                    <div class="menu-item"><div class="item-info"><h4>Chicken Pesto Pizza</h4><p>Mozarella, Pesto, Chicken, Jalapenos, Red Paprika, Parmesan</p></div><span class="item-price">IDR 95K</span></div>
+                    <div class="menu-item"><div class="item-info"><h4>3 Meat Lovers Pizza</h4><p>Mozarella, Bacon, Ham, Salami, Red Paprika</p></div><span class="item-price">IDR 85K</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PASTA & DESSERT SECTION -->
+    <section id="pasta" class="menu-section">
+        <h2 class="section-title">Pasta & Dessert</h2>
+        <div class="menu-grid">
+            <div class="menu-category">
+                <h3 class="category-header">Pasta</h3>
+                <div class="menu-item"><div class="item-info"><h4>Gnocchi Bolognese</h4><p>Tomato Sugo, Bolognese, Basil, Parmesan</p></div><span class="item-price">IDR 90K</span></div>
+                <div class="menu-item"><div class="item-info"><h4>Carbonara Chicken Pesto</h4><p>Pesto, Cream, Chicken, Tomato Cherry, Basil, Parmesan (Tagliatelle)</p></div><span class="item-price">IDR 90K</span></div>
+                <div class="menu-item"><div class="item-info"><h4>Chicken Creamy Mushroom</h4><p>Mushroom, Cream, Chicken, Parmesan (Tagliatelle)</p></div><span class="item-price">IDR 90K</span></div>
+                <div class="menu-item"><div class="item-info"><h4>Hot Assassin Pasta</h4><p>Tomato Sugo, Bacon, Chilly, Cream, Parmesan (Tagliatelle)</p></div><span class="item-price">IDR 80K</span></div>
+            </div>
+
+            <div class="menu-category">
+                <h3 class="category-header">Dessert</h3>
+                <div class="menu-item"><div class="item-info"><h4>Tiramissu</h4><p>Cream, Coffee, Lady Finger</p></div><span class="item-price">IDR 45K</span></div>
+                <div class="menu-item"><div class="item-info"><h4>Cheese Cake</h4><p>Cream Cheese, Egg, Butter, Whipping Cream</p></div><span class="item-price">IDR 45K</span></div>
+                <div class="menu-item"><div class="item-info"><h4>Banana Bread</h4><p>Banana, Butter, Vanilla, Flour</p></div><span class="item-price">IDR 45K</span></div>
+            </div>
+            
+            <!-- Bakery & Add ons merged for better layout -->
+            <div class="menu-category">
+                <h3 class="category-header">Bakery</h3>
+                 <div class="menu-item"><div class="item-info"><h4>Butter Croissant</h4></div><span class="item-price">IDR 35K</span></div>
+                 <div class="menu-item"><div class="item-info"><h4>Almond Croissant</h4></div><span class="item-price">IDR 45K</span></div>
+                 <div class="menu-item"><div class="item-info"><h4>Pain Au Chocolate</h4></div><span class="item-price">IDR 40K</span></div>
+                 <div class="menu-item"><div class="item-info"><h4>Cinnamon Rolls</h4></div><span class="item-price">IDR 40K</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DRINKS SECTION -->
+    <section id="drinks" class="menu-section">
+        <h2 class="section-title">Drinks</h2>
+        <div class="menu-grid">
+            <div class="menu-category">
+                <h3 class="category-header">Coffee</h3>
+                <div class="menu-item"><div class="item-info"><h4>Espresso</h4></div><span class="item-price">IDR 30K</span></div>
+                <div class="menu-item"><div class="item-info"><h4>Long Black</h4></div><span class="item-price">IDR 35K</span></div>
+                <div class="menu-item"><div class="item-info"><h4>Cafe Latte</h4></div><span class="item-price">IDR 40K</span></div>
+                <div class="menu-item"><div class="item-info"><h4>Flat White</h4></div><span class="item-price">IDR 40K</span></div>
+                <div class="menu-item"><div class="item-info"><h4>Capuccino</h4></div><span class="item-price">IDR 40K</span></div>
+                <div class="menu-item"><div class="item-info"><h4>Mocha</h4></div><span class="item-price">IDR 45K</span></div>
+                <div class="menu-item"><div class="item-info"><h4>Sea Foam Espresso</h4></div><span class="item-price">IDR 45K</span></div>
+                <div class="menu-item"><div class="item-info"><h4>Cold Brew Tonic</h4></div><span class="item-price">IDR 50K</span></div>
+                <div class="menu-item"><div class="item-info"><h4>Mont Blanc Coffee</h4></div><span class="item-price">IDR 50K</span></div>
+                <div class="menu-item"><div class="item-info"><h4>Honey Salt Coffee Shake</h4></div><span class="item-price">IDR 50K</span></div>
+                <div class="menu-item"><div class="item-info"><h4>Signature Coffee Cloud</h4><p>Tiramisu / Butterscotch / Cheese Cake</p></div><span class="item-price">IDR 45K</span></div>
+                <div class="menu-item"><div class="item-info"><h4>Rosella Cold Brew</h4></div><span class="item-price">IDR 50K</span></div>
+                <div class="menu-item"><div class="item-info"><h4>Bulletproof Coffee</h4></div><span class="item-price">IDR 50K</span></div>
+                <div class="menu-item"><div class="item-info"><h4>Affogato</h4></div><span class="item-price">IDR 50K</span></div>
+            </div>
+
+            <div class="menu-category">
+                <h3 class="category-header">Non-Coffee & Mocktail</h3>
+                <div class="menu-item"><div class="item-info"><h4>Matcha Series</h4><p>Original / Berry / Coconut / Lemonade / Cloud</p></div><span class="item-price">IDR 45K - 50K</span></div>
+                <div class="menu-item"><div class="item-info"><h4>Chocolate Series</h4><p>Original / Cloud</p></div><span class="item-price">IDR 45K - 50K</span></div>
+                <hr style="border: 0; border-top: 1px solid #eee; margin: 1rem 0;">
+                <div class="menu-item"><div class="item-info"><h4>Lychee Noir</h4><p>Black Tea, Lychee, Mint</p></div><span class="item-price">IDR 45K</span></div>
+                <div class="menu-item"><div class="item-info"><h4>Wildflower Chill</h4><p>Strawberry, Black Tea, Syrup</p></div><span class="item-price">IDR 45K</span></div>
+                <div class="menu-item"><div class="item-info"><h4>Ginger Lime Fire</h4><p>Ginger, Lime, Soda</p></div><span class="item-price">IDR 45K</span></div>
+                <div class="menu-item"><div class="item-info"><h4>Jasmine Cloud</h4><p>Jasmine Tea, Vanilla</p></div><span class="item-price">IDR 45K</span></div>
+                <div class="menu-item"><div class="item-info"><h4>Yuzu Botanical</h4><p>Yuzu, Tonic</p></div><span class="item-price">IDR 50K</span></div>
+            </div>
+
+            <div class="menu-category">
+                <h3 class="category-header">Juices & Kids</h3>
+                <div class="menu-item"><div class="item-info"><h4>Immune Booster</h4><p>Apple, Turmeric, Ginger</p></div><span class="item-price">IDR 45K</span></div>
+                <div class="menu-item"><div class="item-info"><h4>Heart Beet</h4><p>Apple, Beetroots, Carrot</p></div><span class="item-price">IDR 45K</span></div>
+                <div class="menu-item"><div class="item-info"><h4>Sun Kissed Citrus</h4><p>Fresh Orange</p></div><span class="item-price">IDR 45K</span></div>
+                <div class="menu-item"><div class="item-info"><h4>Tropical Mist</h4><p>Pineapple, Lemongrass, Honey</p></div><span class="item-price">IDR 50K</span></div>
+                <div class="menu-item"><div class="item-info"><h4>Fresh Coconut</h4></div><span class="item-price">IDR 35K</span></div>
+                <hr style="border: 0; border-top: 1px solid #eee; margin: 1rem 0;">
+                 <div class="menu-item"><div class="item-info"><h4>Kids Drinks</h4><p>Magic Lemonade, Lactoberry, Choco Monster, Pink Bunny, Butter Beer</p></div><span class="item-price">IDR 35K</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content" style="max-width: 800px; margin: 0 auto;">
+            <h3>Honey Salt</h3>
+            <p>Jl. Raya Seseh No.17, Munggu, Kec. Mengwi</p>
+            <p>Kabupaten Badung, Bali 80351</p>
+            
+            <div style="margin-top: 1.5rem;">
+                <a href="https://wa.me/6285785086899" target="_blank" class="footer-contact">
+                    📞 Contact via WhatsApp: 085785086899
+                </a>
+            </div>
+
+            <p class="copyright">© 2026 Honey Salt Bali. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
